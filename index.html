@@ -24,14 +24,14 @@ body {
   margin: 0;
   overflow-x: hidden;
   color: var(--deep);
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-family: "Courier New", monospace;
   background:
     radial-gradient(ellipse at 12% 8%, #fff8f6 0, transparent 38%),
     radial-gradient(ellipse at 90% 92%, #e9b4ca 0, transparent 42%),
     linear-gradient(145deg, #f8e2e8, #f2cddd 55%, #f8e6e5);
 }
 button { font: inherit; }
-#floaties { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+#floaties, #confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .floaty {
   position: absolute;
   bottom: -32px;
@@ -44,18 +44,42 @@ button { font: inherit; }
 main {
   position: relative;
   z-index: 1;
-  width: min(100% - 28px, 600px);
+  width: min(100% - 28px, 740px);
   margin: 20px auto 28px;
 }
+.pixel-window {
+  overflow: hidden;
+  background: #fff9f5;
+  border: 3px solid #94415e;
+  box-shadow: 7px 7px 0 #b9647d, 14px 14px 0 rgb(123 65 88 / 15%);
+}
+.window-bar {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 13px;
+  color: #fff8f1;
+  background: linear-gradient(90deg, #a64768, #c16f7e);
+  border-bottom: 3px solid #803c58;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.window-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window-controls { display: flex; gap: 6px; flex: none; }
+.window-controls i { width: 11px; height: 11px; display: block; background: #ffdfc8; border: 2px solid #74344f; }
 .card {
-  min-height: 560px;
+  min-height: 540px;
   padding: clamp(22px, 5vw, 40px);
   overflow: hidden;
   text-align: center;
-  background: rgb(255 252 252 / 94%);
-  border: 1px solid rgb(255 255 255 / 90%);
-  border-radius: 30px;
-  box-shadow: 0 22px 65px rgb(111 44 73 / 16%);
+  background:
+    linear-gradient(90deg, rgb(220 155 163 / 8%) 1px, transparent 1px),
+    linear-gradient(rgb(220 155 163 / 8%) 1px, transparent 1px),
+    #fffaf7;
+  background-size: 16px 16px;
 }
 .progress-wrap { margin-bottom: 28px; }
 .progress-label {
@@ -68,8 +92,8 @@ main {
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.progress-track { height: 5px; overflow: hidden; background: #f4e3e9; border-radius: 9px; }
-.progress-value { width: 20%; height: 100%; background: linear-gradient(90deg, #d887a5, var(--rose)); border-radius: inherit; transition: width .45s ease; }
+.progress-track { height: 9px; overflow: hidden; background: #f3dfe1; border: 2px solid #a25469; }
+.progress-value { width: 14.28%; height: 100%; background: repeating-linear-gradient(90deg, #b34d6d 0 10px, #d27788 10px 14px); transition: width .45s steps(7); }
 .screen { display: none; }
 .screen.active { display: block; animation: appear .48s ease both; }
 @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -82,7 +106,9 @@ main {
   letter-spacing: .12em;
   text-transform: uppercase;
   background: #fbe9ef;
-  border-radius: 30px;
+  border: 2px solid #d39aa0;
+  box-shadow: 3px 3px 0 #edc9c4;
+  border-radius: 2px;
 }
 h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
 h1 { margin: 18px 0 12px; color: #8c315a; font-size: clamp(38px, 10vw, 58px); line-height: 1.12; }
@@ -101,15 +127,16 @@ p { color: var(--text); font-size: 15px; line-height: 1.8; }
   font-weight: 800;
   background: linear-gradient(135deg, #c95783, #91345f);
   border: 0;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgb(164 61 108 / 20%);
+  border: 2px solid #71344d;
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 #71344d;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgb(164 61 108 / 26%); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #71344d; }
 .btn:active { transform: scale(.99); }
 .btn:focus-visible, .wish-card:focus-visible { outline: 3px solid #d990af; outline-offset: 3px; }
-.btn.secondary { color: #96345f; background: #f9e4ec; box-shadow: none; }
+.btn.secondary { color: #96345f; background: #f9e4ec; box-shadow: 4px 4px 0 #c88d9b; border-color: #9c5267; }
 .btn:disabled { opacity: .52; cursor: not-allowed; transform: none; }
 .note { margin-top: 18px; color: #9c7184; font-size: 12px; }
 .countdown-number {
@@ -134,8 +161,9 @@ p { color: var(--text); font-size: 15px; line-height: 1.8; }
   color: var(--deep);
   background: linear-gradient(145deg, #fff, #fff1f5);
   border: 1px solid #f0cbd9;
-  border-radius: 19px;
-  box-shadow: 0 7px 18px rgb(115 47 76 / 7%);
+  border: 2px solid #d49aa5;
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 #e6c0bb;
   cursor: pointer;
   transition: transform .2s ease, background .2s ease;
 }
@@ -158,7 +186,8 @@ p { color: var(--text); font-size: 15px; line-height: 1.8; }
   overflow-wrap: anywhere;
   background: #fffafb;
   border: 1px solid #edc2d3;
-  border-radius: 19px;
+  border: 2px solid #d6a1a5;
+  border-radius: 2px;
   font-family: "Noto Sans Bengali", "Vrinda", "Nirmala UI", sans-serif;
   font-size: 15px;
   line-height: 1.95;
@@ -167,6 +196,26 @@ p { color: var(--text); font-size: 15px; line-height: 1.8; }
 .letter-tools { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 8px 2px 0; }
 .letter-tools span { color: #997386; font-size: 11px; }
 .text-button { padding: 6px 2px; color: #9a3e64; font-size: 12px; font-weight: 800; background: transparent; border: 0; cursor: pointer; }
+.voice-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 5px; }
+.voice-controls .btn { flex: 1 1 120px; width: auto; min-height: 42px; margin: 0; padding: 10px; font-size: 12px; }
+.voice-prompt { margin: 8px 0; color: #885368; font-size: 12px; line-height: 1.5; }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0; text-align: left; }
+.media-slot { min-width: 0; padding: 10px; background: #fff7f3; border: 2px solid #d49aa5; box-shadow: 4px 4px 0 #e6c0bb; }
+.media-slot.video-slot { grid-column: 1 / -1; }
+.media-slot h3 { margin: 2px 0 8px; color: #873e5c; font-size: 14px; }
+.media-slot img, .media-slot video { display: block; width: 100%; height: 230px; object-fit: contain; background: #f3e4e0; border: 1px solid #dfb5b3; }
+.media-slot video { height: auto; max-height: 340px; }
+.media-filename { margin: 7px 0 0; color: #946c75; font-size: 11px; overflow-wrap: anywhere; }
+.confetti-piece {
+  position: absolute;
+  top: -18px;
+  width: 9px;
+  height: 13px;
+  animation: confetti-fall 2.8s ease-in forwards;
+}
+@keyframes confetti-fall {
+  to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); opacity: .15; }
+}
 .cake-scene { position: relative; width: min(100%, 300px); height: 194px; margin: 25px auto 18px; }
 .cake-plate { position: absolute; bottom: 10px; left: 7%; width: 86%; height: 19px; background: #f2d4df; border-radius: 50%; box-shadow: 0 4px 0 #e4b7c8; }
 .cake-base { position: absolute; bottom: 27px; left: 18%; width: 64%; height: 72px; background: linear-gradient(#f3a5bd 0 15px, #fff3f4 15px 22px, #d9789a 22px 100%); border: 1px solid #d986a3; border-radius: 10px 10px 13px 13px; box-shadow: inset 0 -7px rgb(139 48 88 / 8%); }
@@ -185,11 +234,15 @@ p { color: var(--text); font-size: 15px; line-height: 1.8; }
 footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center; }
 @media (max-width: 390px) {
   main { width: min(100% - 18px, 600px); margin: 10px auto 18px; }
-  .card { min-height: 0; padding: 19px 16px 23px; border-radius: 24px; }
+  .card { min-height: 0; padding: 19px 13px 23px; }
+  .pixel-window { box-shadow: 4px 4px 0 #b9647d; }
   .progress-wrap { margin-bottom: 22px; }
   .wish-grid { gap: 9px; }
   .wish-card { min-height: 108px; padding: 12px 8px; }
   .letter { padding: 15px; font-size: 14px; }
+  .media-grid { gap: 9px; }
+  .media-slot { padding: 7px; box-shadow: 3px 3px 0 #e6c0bb; }
+  .media-slot img { height: 180px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -198,10 +251,13 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
 </head>
 <body>
 <div id="floaties" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
 <main>
+ <div class="pixel-window">
+  <div class="window-bar"><span class="window-title">KARISHMA_BIRTHDAY.EXE</span><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span></div>
   <div class="card">
     <div class="progress-wrap" aria-label="Birthday surprise progress">
-      <div class="progress-label"><span id="step-label">A little surprise</span><span id="step-count">1 of 6</span></div>
+      <div class="progress-label"><span id="step-label">A little surprise</span><span id="step-count">1 of 7</span></div>
       <div class="progress-track"><div class="progress-value" id="progress-value"></div></div>
     </div>
 
@@ -225,7 +281,7 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
       <span class="kicker">Today is all about you</span>
       <div class="ornament" aria-hidden="true">🎂 💐 ✨</div>
       <h2>A very happy birthday, Karishma!</h2>
-      <p class="sub">May your day be filled with gentle moments, genuine smiles, and all the little things that make your heart feel light. You deserve a beautiful year ahead. 💗</p>
+      <p class="sub" id="birthday-message" aria-live="polite"></p>
       <button class="btn" type="button" onclick="showScreen('wishes')">Open a few birthday wishes ✨</button>
     </section>
 
@@ -252,24 +308,54 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
         </button>
       </div>
       <p class="note" id="wish-progress" aria-live="polite">Revealed 0 of 4 wishes</p>
-      <button class="btn" id="to-letter" type="button" disabled onclick="showScreen('letter')">Continue to your letter 💌</button>
+      <button class="btn" id="to-media" type="button" disabled onclick="showScreen('media')">Continue to your birthday treats 🎁</button>
     </section>
 
-    <section class="screen" id="letter" data-step="5">
+    <section class="screen" id="media" data-step="5">
+      <span class="kicker">A little photo &amp; video corner</span>
+      <h2>Birthday snapshots 📸</h2>
+      <p class="sub">A few lovely things for your special day.</p>
+      <p class="note">Media files live beside <code>index.html</code> in the repository root.</p>
+      <div class="media-grid">
+        <div class="media-slot">
+          <h3>Photo 1</h3>
+          <img src="photo1.jpg" alt="Birthday photo one" loading="lazy">
+          <p class="media-filename">photo1.jpg · repository root, beside index.html</p>
+        </div>
+        <div class="media-slot">
+          <h3>Photo 2</h3>
+          <img src="photo2.jpg" alt="Birthday photo two" loading="lazy">
+          <p class="media-filename">photo2.jpg · repository root, beside index.html</p>
+        </div>
+        <div class="media-slot video-slot">
+          <h3>Birthday video</h3>
+          <video src="video.mp4" controls playsinline preload="metadata" aria-label="Birthday video"></video>
+          <p class="media-filename">video.mp4 · repository root, beside index.html</p>
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="showScreen('letter')">Open your birthday letter 💌</button>
+    </section>
+
+    <section class="screen" id="letter" data-step="6">
       <span class="kicker">A letter from the heart</span>
       <h2>For you, Karishma ❤️‍🩹</h2>
-      <p class="sub">Read whenever you feel comfortable. No pressure to reply.</p>
+      <p class="sub" id="letter-intro">Read whenever you feel comfortable. No pressure to reply.</p>
       <div class="letter-wrap">
         <div class="letter" id="letterText" aria-live="polite"></div>
         <div class="letter-tools">
           <span id="letter-status">A little note, just for you</span>
           <button class="text-button" id="skip-letter" type="button" onclick="finishLetter()" hidden>Show all</button>
         </div>
+        <div class="voice-controls" aria-label="Letter voice controls">
+          <button class="btn secondary" id="voice-play" type="button" onclick="toggleVoice()">▶ Play voice</button>
+          <button class="btn secondary" id="voice-mute" type="button" onclick="toggleMute()">🔊 Mute voice</button>
+        </div>
+        <p class="voice-prompt" id="voice-prompt" aria-live="polite">Trying Bengali voice automatically. If it doesn't start, tap “Play voice”.</p>
       </div>
       <button class="btn" type="button" onclick="showScreen('cake')">Continue when you're ready 🎂</button>
     </section>
 
-    <section class="screen" id="cake" data-step="6">
+    <section class="screen" id="cake" data-step="7">
       <span class="kicker">Your birthday moment</span>
       <h2>Make a wish ✨</h2>
       <p class="sub">Think of something that would make your heart happy, then blow out the candle.</p>
@@ -284,7 +370,7 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
       <button class="btn secondary" id="final-button" type="button" hidden onclick="showScreen('final')">See your birthday card 💗</button>
     </section>
 
-    <section class="screen" id="final" data-step="6">
+    <section class="screen" id="final" data-step="7">
       <span class="kicker">With heartfelt birthday wishes</span>
       <div class="final-heart" aria-hidden="true">💗</div>
       <h2>May this be your loveliest year yet, Karishma.</h2>
@@ -294,6 +380,7 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
       <button class="btn" type="button" onclick="replay()">Replay your surprise ↻</button>
     </section>
   </div>
+ </div>
   <footer>With love, and heartfelt birthday wishes. ❤️‍🩹</footer>
 </main>
 
@@ -320,31 +407,43 @@ const letter = `Happy birthday to you আমার না হওয়া ভাল
 
 *Happy birthday to you আমার না হওয়া প্রিও মহারানী !🫶🏻🖤...-!`;
 
+const birthdayMessage = "May your day be filled with gentle moments, genuine smiles, and all the little things that make your heart feel light.\nYou deserve a beautiful year ahead. 💗";
 const steps = {
   welcome: ["A little surprise", 1],
   countdown: ["Get ready", 2],
   birthday: ["Birthday wishes", 3],
   wishes: ["Little blessings", 4],
-  letter: ["From the heart", 5],
-  cake: ["Make a wish", 6],
-  final: ["Happy Birthday", 6]
+  media: ["Birthday treats", 5],
+  letter: ["From the heart", 6],
+  cake: ["Make a wish", 7],
+  final: ["Happy Birthday", 7]
 };
 let countdownTimer;
 let letterTimer;
+let messageTimer;
+let speechStartTimer;
+let currentUtterance = null;
+let speechMuted = false;
+let speechActive = false;
 let revealedWishes = 0;
 let candleBlown = false;
 
 function showScreen(id) {
   clearInterval(countdownTimer);
+  if (document.getElementById("letter").classList.contains("active") && id !== "letter") stopVoice();
   document.querySelectorAll(".screen").forEach(function (screen) {
     screen.classList.toggle("active", screen.id === id);
   });
   const step = steps[id];
   document.getElementById("step-label").textContent = step[0];
-  document.getElementById("step-count").textContent = step[1] + " of 6";
-  document.getElementById("progress-value").style.width = (step[1] / 6 * 100) + "%";
+  document.getElementById("step-count").textContent = step[1] + " of 7";
+  document.getElementById("progress-value").style.width = (step[1] / 7 * 100) + "%";
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (id === "letter") revealLetter();
+  if (id === "birthday") {
+    typeBirthdayMessage();
+    throwConfetti();
+  }
 }
 
 function beginSurprise() {
@@ -369,7 +468,20 @@ function revealWish(button) {
   button.setAttribute("aria-expanded", "true");
   revealedWishes += 1;
   document.getElementById("wish-progress").textContent = "Revealed " + revealedWishes + " of 4 wishes";
-  if (revealedWishes === 4) document.getElementById("to-letter").disabled = false;
+  if (revealedWishes === 4) document.getElementById("to-media").disabled = false;
+}
+
+function typeBirthdayMessage() {
+  clearInterval(messageTimer);
+  const target = document.getElementById("birthday-message");
+  target.textContent = "";
+  const characters = Array.from(birthdayMessage);
+  let index = 0;
+  messageTimer = setInterval(function () {
+    target.textContent += characters.slice(index, index + 3).join("");
+    index += 3;
+    if (index >= characters.length) clearInterval(messageTimer);
+  }, 24);
 }
 
 function revealLetter() {
@@ -380,14 +492,16 @@ function revealLetter() {
   target.textContent = "";
   skip.hidden = false;
   status.textContent = "Unfolding your letter…";
+  document.getElementById("voice-prompt").textContent = "Trying Bengali voice automatically. If it doesn't start, tap “Play voice”.";
+  startVoice();
   const characters = Array.from(letter);
   let index = 0;
   letterTimer = setInterval(function () {
-    target.textContent += characters.slice(index, index + 5).join("");
-    index += 5;
+    target.textContent += characters.slice(index, index + 3).join("");
+    index += 3;
     target.scrollTop = target.scrollHeight;
     if (index >= characters.length) finishLetter();
-  }, 14);
+  }, 18);
 }
 
 function finishLetter() {
@@ -397,6 +511,110 @@ function finishLetter() {
   document.getElementById("skip-letter").hidden = true;
 }
 
+function updateVoiceButtons() {
+  const play = document.getElementById("voice-play");
+  const mute = document.getElementById("voice-mute");
+  play.textContent = window.speechSynthesis && speechSynthesis.paused ? "▶ Resume voice" : speechActive ? "⏸ Pause voice" : "▶ Play voice";
+  mute.textContent = speechMuted ? "🔇 Unmute voice" : "🔊 Mute voice";
+}
+
+function chooseBengaliVoice(utterance) {
+  if (!("speechSynthesis" in window)) return;
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(function (item) { return item.lang.toLowerCase() === "bn-bd"; }) ||
+    voices.find(function (item) { return item.lang.toLowerCase().startsWith("bn"); });
+  if (voice) utterance.voice = voice;
+}
+
+function startVoice() {
+  if (speechMuted) {
+    document.getElementById("voice-prompt").textContent = "Voice is muted. Tap “Unmute voice”, then “Play voice” to listen.";
+    updateVoiceButtons();
+    return;
+  }
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+    document.getElementById("voice-prompt").textContent = "Voice reading isn't available in this browser. You can still read the full letter below.";
+    updateVoiceButtons();
+    return;
+  }
+  clearTimeout(speechStartTimer);
+  speechSynthesis.cancel();
+  speechActive = false;
+  const utterance = new SpeechSynthesisUtterance(letter);
+  utterance.lang = "bn-BD";
+  utterance.rate = 0.88;
+  utterance.pitch = 1;
+  chooseBengaliVoice(utterance);
+  currentUtterance = utterance;
+  utterance.onstart = function () {
+    speechActive = true;
+    document.getElementById("voice-prompt").textContent = "Reading your Bengali letter aloud…";
+    updateVoiceButtons();
+  };
+  utterance.onend = function () {
+    if (currentUtterance !== utterance) return;
+    speechActive = false;
+    document.getElementById("voice-prompt").textContent = "Voice finished. Tap “Play voice” to hear it again.";
+    updateVoiceButtons();
+  };
+  utterance.onerror = function (event) {
+    if (currentUtterance !== utterance) return;
+    speechActive = false;
+    document.getElementById("voice-prompt").textContent = event.error === "canceled" || event.error === "interrupted"
+      ? "If voice didn't start, tap “Play voice”."
+      : "Voice couldn't start here. Tap “Play voice” to try again, or read the letter below.";
+    updateVoiceButtons();
+  };
+  document.getElementById("voice-prompt").textContent = "Trying Bengali voice automatically. If your browser blocked it, tap “Play voice”.";
+  updateVoiceButtons();
+  speechSynthesis.speak(utterance);
+  speechStartTimer = setTimeout(function () {
+    if (currentUtterance === utterance && !speechActive) {
+      document.getElementById("voice-prompt").textContent = "If voice hasn't started, tap “Play voice” to begin listening.";
+    }
+  }, 1800);
+}
+
+function toggleVoice() {
+  if (!("speechSynthesis" in window)) {
+    startVoice();
+    return;
+  }
+  if (speechMuted) speechMuted = false;
+  if (speechSynthesis.speaking && !speechSynthesis.paused) {
+    speechSynthesis.pause();
+    document.getElementById("voice-prompt").textContent = "Voice paused. Tap “Resume voice” to continue.";
+    updateVoiceButtons();
+    return;
+  }
+  if (speechSynthesis.paused && currentUtterance) {
+    speechSynthesis.resume();
+    document.getElementById("voice-prompt").textContent = "Resuming your Bengali letter…";
+    updateVoiceButtons();
+    return;
+  }
+  startVoice();
+}
+
+function toggleMute() {
+  speechMuted = !speechMuted;
+  if (speechMuted) {
+    stopVoice();
+    document.getElementById("voice-prompt").textContent = "Voice muted. Tap “Unmute voice”, then “Play voice” to listen.";
+  } else {
+    document.getElementById("voice-prompt").textContent = "Voice unmuted. Tap “Play voice” if you'd like to listen.";
+  }
+  updateVoiceButtons();
+}
+
+function stopVoice() {
+  clearTimeout(speechStartTimer);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  currentUtterance = null;
+  speechActive = false;
+  updateVoiceButtons();
+}
+
 function blowCandles() {
   if (candleBlown) return;
   candleBlown = true;
@@ -404,11 +622,14 @@ function blowCandles() {
   document.getElementById("cake-note").textContent = "Wish made. May it find its way to you 💫";
   document.getElementById("blow-button").hidden = true;
   document.getElementById("final-button").hidden = false;
+  throwConfetti();
 }
 
 function replay() {
   clearInterval(countdownTimer);
   clearInterval(letterTimer);
+  clearInterval(messageTimer);
+  stopVoice();
   revealedWishes = 0;
   candleBlown = false;
   document.querySelectorAll(".wish-card").forEach(function (button) {
@@ -416,13 +637,31 @@ function replay() {
     button.setAttribute("aria-expanded", "false");
   });
   document.getElementById("wish-progress").textContent = "Revealed 0 of 4 wishes";
-  document.getElementById("to-letter").disabled = true;
+  document.getElementById("to-media").disabled = true;
   document.getElementById("letterText").textContent = "";
+  document.getElementById("birthday-message").textContent = "";
+  speechMuted = false;
+  updateVoiceButtons();
   document.getElementById("cake-scene").classList.remove("blown");
   document.getElementById("cake-note").textContent = "Your wish is just for you 💫";
   document.getElementById("blow-button").hidden = false;
   document.getElementById("final-button").hidden = true;
   showScreen("welcome");
+}
+
+function throwConfetti() {
+  const container = document.getElementById("confetti");
+  const colors = ["#c95783", "#edaa85", "#d9b05e", "#c97f90", "#8d5271"];
+  for (let index = 0; index < 48; index += 1) {
+    const piece = document.createElement("i");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.backgroundColor = colors[index % colors.length];
+    piece.style.animationDelay = Math.random() * .8 + "s";
+    piece.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+    container.appendChild(piece);
+    setTimeout(function () { piece.remove(); }, 4200);
+  }
 }
 
 function floatHearts() {
