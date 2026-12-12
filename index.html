@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8f315d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+<title>For Karishma — Happy Birthday ❤️</title>
+<style>
+:root{--rose:#b83d70;--deep:#58243f;--cream:#fff8f7;--pink:#f9dce7;--gold:#d8a85d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--deep);background:radial-gradient(ellipse at top,#fff1f4 0%,#f5d5e1 48%,#eab9ce 100%);overflow-x:hidden}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;width:min(100% - 28px,620px);margin:28px auto 44px}
+.card{background:rgba(255,255,255,.91);border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 55px #85335424;text-align:center}
+.screen{display:none;animation:appear .5s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kicker{display:inline-block;border-radius:30px;padding:7px 15px;background:#fbe4ec;color:#a22e61;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font-family:'Playfair Display',Georgia,serif}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.12;color:#8f315d;margin:18px 0 14px}
+h2{font-size:clamp(27px,6vw,36px);color:#8f315d;margin:14px 0}
+p{font-size:16px;line-height:1.8;color:#70465a}
+.sub{max-width:440px;margin:0 auto 22px}
+.ornament{font-size:28px;margin:14px 0}
+.btn{width:100%;border:0;border-radius:15px;padding:15px 18px;margin-top:11px;background:linear-gradient(135deg,#c94e81,#91345f);color:white;font:700 16px 'DM Sans',sans-serif;box-shadow:0 8px 20px #a43d6c38;cursor:pointer}
+.btn.secondary{background:#f9e4ec;color:#96345f;box-shadow:none}
+.btn:active{transform:scale(.99)}
+.frame{background:#fff7fa;border:1px solid #f2c8d8;border-radius:22px;padding:12px;margin:18px 0}
+.media{width:100%;aspect-ratio:4/5;background:#f4dce6;border-radius:15px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.media img,.media video{width:100%;height:100%;object-fit:contain;background:#1b1017}
+.media video{object-fit:contain}
+.caption{font-size:14px;font-weight:600;margin:12px 4px 3px;color:#7d3154}
+.counter{font-size:13px;font-weight:700;color:#aa5276;margin-top:10px}
+.letter{white-space:pre-wrap;text-align:left;background:#fffafb;border:1px solid #f0c5d6;border-radius:18px;padding:19px;line-height:1.9;font-size:15px;color:#503042;min-height:200px;overflow-wrap:anywhere}
+.letter-wrap{margin:16px 0}
+.actions{display:none}
+.note{font-size:12px;color:#9c7184;margin-top:17px}
+footer{text-align:center;color:#8b526d;font-size:12px;margin:18px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+<div class="card">
+<section class="screen active" id="welcome">
+<span class="kicker">A birthday surprise, made with love</span>
+<div class="ornament">🌷 ✨ 🫀</div>
+<h1>Happy Birthday,<br>Karishma ❤️</h1>
+<p class="sub">A little something for your special day. Take your time, and open it whenever you feel ready.</p>
+<button class="btn" onclick="showScreen('memories')">Open your surprise 💌</button>
+<p class="note">Made with care, just for you.</p>
+</section>
+
+<section class="screen" id="memories">
+<span class="kicker">Little memories</span>
+<h2>For you, Karishma 💗</h2>
+<p class="sub">A photo and the videos you shared, gathered in one place.</p>
+<div class="counter" id="counter"></div>
+<div class="frame">
+<div class="media" id="media"></div>
+<div class="caption" id="caption"></div>
+</div>
+<button class="btn" id="next" onclick="nextMedia()">Next memory ➜</button>
+<button class="btn secondary" onclick="showScreen('letter')">Go to my birthday letter 💌</button>
+</section>
+
+<section class="screen" id="letter">
+<span class="kicker">From the heart</span>
+<h2>My birthday wish for you, Karishma</h2>
+<p class="sub">Read whenever you feel comfortable. No pressure to reply.</p>
+<div class="letter-wrap"><div class="letter" id="letterText" aria-live="polite"></div></div>
+<button class="btn" id="readBtn" onclick="typeLetter()">Read my letter again ❤️</button>
+<button class="btn secondary" onclick="showScreen('memories')">Back to memories</button>
+</section>
+</div>
+<footer>With love, and heartfelt birthday wishes. ❤️‍🩹</footer>
+</main>
+
+<script>
+const memories = [
+  { type: "text", title: "A birthday wish", caption: "May this year bring you soft mornings, laughter, good surprises, and people who make you feel loved." }
+];
+
+const letter = `Happy birthday to you আমার না হওয়া ভালোবাসা..🫀❤️‍🩹...-!  
+*Many many happy returns of the day. 😊🤍
+জানি না আমার এই wish টা আপনার কাছে  গেছে কিনা বা এই wish টা আপনি দেখবেন কিনা, হয়তো আমার জায়গায় আজ অন্য কারো wish পেয়েছেন। আপনার জন্য মন থেকে অনেক অনেক দোয়া আর ভালোবাসা রইলো,🥹🫶🏻
+
+আপনি যেন সবসময় ভালো থাকেন and happy life lead করতে পারেন এই প্রার্থনা করি। আপনি যাতে আপনার dream fulfill করতে পারেন এই প্রার্থনা করি। আপনি যেন আপনার best life partner পান এই প্রার্থনা করি।
+
+আমি আপনার জন্য কোনোদিন best ছিলাম না আর হতে ও পারলাম না, but আপনি আমার life এর best person and best part ছিলেন and always থাকবেন। 😊🖤
+
+আর একটা কথা, ভুল ভাইবেন না আমাকে, আমি অন্য কারো না, আমি এখনো আপনার আছি। কিন্তু আপনি আপনি কখনো জানতেই পারবেন না। আপনার সাথে সংসার করার, আপনাকে নিজের করে পাওয়ার কতটা তীব্র ইচ্ছা নিয়ে বেঁচে আছি।🥹💗
+
+আপনার হয়ে থাকার তীব্র ইচ্ছা ছিল, আপনাকে নিজের করে রাখার তীব্র ইচ্ছা ছিল,🤍 but তা আর হয়ে উঠলো না। cz আমি আপনাকে মন থেকে চাইলে ও আপনি আমাকে কোনোদিন মন থেকে চান নাই!
+তারপর ও আপনার জন্য ভালোবাসা সারাজীবন থাকবে❤️‍🩹 কথা দিলাম, দূর থেকে হলেও আপনার হয়েই থাকব (promise!)😭❤️‍🩹
+
+যাই হোক বাদ দেন, আমি তো আর রাখতে পারলাম না। সবসময় নিজের খেয়াল রাইখেন, যেখানেই থাকেন যার কাছেই থাকেন নিজেকে হাসি খুশি রাইখেন।💫💗
+
+অনেক অপেক্ষায় ছিলাম এই দিনটার, আপনাকে নিয়ে দিনটা আরো special করবো but দেখেন আমার কি ভাগ্য আপনি আজ আমার নাই। আপনি থাকলে কতই না সুন্দর হইতো আজকের দিনটা।
+
+সর্বশেষে বলবো ভালো থাইকেন and নিজের যত্ন নিয়েন অনেক সখের একটা মানুষ আপনি আমার।✨💗💫
+আমাকে তো আর ভালো থাকতে দিলেন না, তবে আমি মন থেকে দোয়া করি আপনি সবসময় ভালো থাইকেন, হাসি খুশি থাইকেন।🥰😊
+
+*Happy birthday to you আমার না হওয়া প্রিও মহারানী !🫶🏻🖤...-!`;
+
+let currentMemory = 0;
+let letterTimer;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(function (screen) {
+    screen.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'letter') typeLetter();
+}
+
+function renderMemory() {
+  const item = memories[currentMemory];
+  const media = document.getElementById('media');
+  const caption = document.getElementById('caption');
+  const counter = document.getElementById('counter');
+
+  media.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:48px;margin-bottom:14px">🌷</div><h3 style="font-family:Playfair Display,serif;font-size:24px;margin:0">' + item.title + '</h3></div>';
+  caption.textContent = item.caption;
+  counter.textContent = 'Memory ' + (currentMemory + 1) + ' of ' + memories.length;
+
+  const next = document.getElementById('next');
+  next.style.display = memories.length > 1 ? 'block' : 'none';
+}
+
+function nextMedia() {
+  currentMemory = (currentMemory + 1) % memories.length;
+  renderMemory();
+}
+
+function typeLetter() {
+  clearInterval(letterTimer);
+  const target = document.getElementById('letterText');
+  const button = document.getElementById('readBtn');
+  let i = 0;
+  target.textContent = '';
+  button.disabled = true;
+  letterTimer = setInterval(function () {
+    target.textContent += letter.charAt(i);
+    i += 1;
+    if (i >= letter.length) {
+      clearInterval(letterTimer);
+      button.disabled = false;
+    }
+  }, 16);
+}
+
+function makeHearts() {
+  const box = document.getElementById('hearts');
+  const symbols = ['♥', '♡', '🌸', '✨'];
+  setInterval(function () {
+    const heart = document.createElement('span');
+    heart.className = 'heart';
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (12 + Math.random() * 18) + 'px';
+    heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+    heart.style.color = Math.random() > 0.5 ? '#bd4d7b' : '#d58aaa';
+    box.appendChild(heart);
+    setTimeout(function () { heart.remove(); }, 15000);
+  }, 650);
+}
+
+renderMemory();
+makeHearts();
+</script>
+</body>
+</html>
