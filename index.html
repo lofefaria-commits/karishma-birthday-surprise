@@ -196,15 +196,10 @@ p { color: var(--text); font-size: 15px; line-height: 1.8; }
 .letter-tools { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 8px 2px 0; }
 .letter-tools span { color: #997386; font-size: 11px; }
 .text-button { padding: 6px 2px; color: #9a3e64; font-size: 12px; font-weight: 800; background: transparent; border: 0; cursor: pointer; }
-.voice-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 5px; }
-.voice-controls .btn { flex: 1 1 120px; width: auto; min-height: 42px; margin: 0; padding: 10px; font-size: 12px; }
-.voice-prompt { margin: 8px 0; color: #885368; font-size: 12px; line-height: 1.5; }
-.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0; text-align: left; }
+.media-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 20px 0; text-align: left; }
 .media-slot { min-width: 0; padding: 10px; background: #fff7f3; border: 2px solid #d49aa5; box-shadow: 4px 4px 0 #e6c0bb; }
-.media-slot.video-slot { grid-column: 1 / -1; }
 .media-slot h3 { margin: 2px 0 8px; color: #873e5c; font-size: 14px; }
-.media-slot img, .media-slot video { display: block; width: 100%; height: 230px; object-fit: contain; background: #f3e4e0; border: 1px solid #dfb5b3; }
-.media-slot video { height: auto; max-height: 340px; }
+.media-slot img { display: block; width: 100%; height: 230px; object-fit: contain; background: #f3e4e0; border: 1px solid #dfb5b3; }
 .media-filename { margin: 7px 0 0; color: #946c75; font-size: 11px; overflow-wrap: anywhere; }
 .confetti-piece {
   position: absolute;
@@ -281,7 +276,6 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
       <span class="kicker">Today is all about you</span>
       <div class="ornament" aria-hidden="true">🎂 💐 ✨</div>
       <h2>A very happy birthday, Karishma!</h2>
-      <p class="sub" id="birthday-message" aria-live="polite"></p>
       <button class="btn" type="button" onclick="showScreen('wishes')">Open a few birthday wishes ✨</button>
     </section>
 
@@ -312,25 +306,15 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
     </section>
 
     <section class="screen" id="media" data-step="5">
-      <span class="kicker">A little photo &amp; video corner</span>
-      <h2>Birthday snapshots 📸</h2>
-      <p class="sub">A few lovely things for your special day.</p>
+      <span class="kicker">A little photo corner</span>
+      <h2>A birthday snapshot 📸</h2>
+      <p class="sub">A little moment for your special day.</p>
       <p class="note">Media files live beside <code>index.html</code> in the repository root.</p>
       <div class="media-grid">
         <div class="media-slot">
-          <h3>Photo 1</h3>
-          <img src="photo1.jpg" alt="Birthday photo one" loading="lazy">
-          <p class="media-filename">photo1.jpg · repository root, beside index.html</p>
-        </div>
-        <div class="media-slot">
-          <h3>Photo 2</h3>
-          <img src="photo2.jpg" alt="Birthday photo two" loading="lazy">
+          <h3>Karishma</h3>
+          <img src="photo2.jpg" alt="Karishma by a motorcycle" loading="lazy">
           <p class="media-filename">photo2.jpg · repository root, beside index.html</p>
-        </div>
-        <div class="media-slot video-slot">
-          <h3>Birthday video</h3>
-          <video src="video.mp4" controls playsinline preload="metadata" aria-label="Birthday video"></video>
-          <p class="media-filename">video.mp4 · repository root, beside index.html</p>
         </div>
       </div>
       <button class="btn" type="button" onclick="showScreen('letter')">Open your birthday letter 💌</button>
@@ -339,18 +323,12 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
     <section class="screen" id="letter" data-step="6">
       <span class="kicker">A letter from the heart</span>
       <h2>For you, Karishma ❤️‍🩹</h2>
-      <p class="sub" id="letter-intro">Read whenever you feel comfortable. No pressure to reply.</p>
       <div class="letter-wrap">
         <div class="letter" id="letterText" aria-live="polite"></div>
         <div class="letter-tools">
           <span id="letter-status">A little note, just for you</span>
           <button class="text-button" id="skip-letter" type="button" onclick="finishLetter()" hidden>Show all</button>
         </div>
-        <div class="voice-controls" aria-label="Letter voice controls">
-          <button class="btn secondary" id="voice-play" type="button" onclick="toggleVoice()">▶ Play voice</button>
-          <button class="btn secondary" id="voice-mute" type="button" onclick="toggleMute()">🔊 Mute voice</button>
-        </div>
-        <p class="voice-prompt" id="voice-prompt" aria-live="polite">Trying Bengali voice automatically. If it doesn't start, tap “Play voice”.</p>
       </div>
       <button class="btn" type="button" onclick="showScreen('cake')">Continue when you're ready 🎂</button>
     </section>
@@ -385,29 +363,7 @@ footer { margin: 18px 8px 0; color: #8b526d; font-size: 12px; text-align: center
 </main>
 
 <script>
-const letter = `Happy birthday to you আমার না হওয়া ভালোবাসা..🫀❤️‍🩹...-!  
-*Many many happy returns of the day. 😊🤍
-জানি না আমার এই wish টা আপনার কাছে  গেছে কিনা বা এই wish টা আপনি দেখবেন কিনা, হয়তো আমার জায়গায় আজ অন্য কারো wish পেয়েছেন। আপনার জন্য মন থেকে অনেক অনেক দোয়া আর ভালোবাসা রইলো,🥹🫶🏻
-
-আপনি যেন সবসময় ভালো থাকেন and happy life lead করতে পারেন এই প্রার্থনা করি। আপনি যাতে আপনার dream fulfill করতে পারেন এই প্রার্থনা করি। আপনি যেন আপনার best life partner পান এই প্রার্থনা করি।
-
-আমি আপনার জন্য কোনোদিন best ছিলাম না আর হতে ও পারলাম না, but আপনি আমার life এর best person and best part ছিলেন and always থাকবেন। 😊🖤
-
-আর একটা কথা, ভুল ভাইবেন না আমাকে, আমি অন্য কারো না, আমি এখনো আপনার আছি। কিন্তু আপনি আপনি কখনো জানতেই পারবেন না। আপনার সাথে সংসার করার, আপনাকে নিজের করে পাওয়ার কতটা তীব্র ইচ্ছা নিয়ে বেঁচে আছি।🥹💗
-
-আপনার হয়ে থাকার তীব্র ইচ্ছা ছিল, আপনাকে নিজের করে রাখার তীব্র ইচ্ছা ছিল,🤍 but তা আর হয়ে উঠলো না। cz আমি আপনাকে মন থেকে চাইলে ও আপনি আমাকে কোনোদিন মন থেকে চান নাই!
-তারপর ও আপনার জন্য ভালোবাসা সারাজীবন থাকবে❤️‍🩹 কথা দিলাম, দূর থেকে হলেও আপনার হয়েই থাকব (promise!)😭❤️‍🩹
-
-যাই হোক বাদ দেন, আমি তো আর রাখতে পারলাম না। সবসময় নিজের খেয়াল রাইখেন, যেখানেই থাকেন যার কাছেই থাকেন নিজেকে হাসি খুশি রাইখেন।💫💗
-
-অনেক অপেক্ষায় ছিলাম এই দিনটার, আপনাকে নিয়ে দিনটা আরো special করবো but দেখেন আমার কি ভাগ্য আপনি আজ আমার নাই। আপনি থাকলে কতই না সুন্দর হইতো আজকের দিনটা।
-
-সর্বশেষে বলবো ভালো থাইকেন and নিজের যত্ন নিয়েন অনেক সখের একটা মানুষ আপনি আমার।✨💗💫
-আমাকে তো আর ভালো থাকতে দিলেন না, তবে আমি মন থেকে দোয়া করি আপনি সবসময় ভালো থাইকেন, হাসি খুশি থাইকেন।🥰😊
-
-*Happy birthday to you আমার না হওয়া প্রিও মহারানী !🫶🏻🖤...-!`;
-
-const birthdayMessage = "May your day be filled with gentle moments, genuine smiles, and all the little things that make your heart feel light.\nYou deserve a beautiful year ahead. 💗";
+const letter = "শুভ জন্মদিন আমার না-হওয়া মানুষ, আজ আপনার জন্মদিন, আপনাকে Wish করার অধিকার আমার নেই, নেই আপনিও, নেই অপেক্ষার কোন মূল্য।হয়তো আমি এখন আপনার মনেও নেই, তবে আমি জানি এটা আমার আর আপনার ভালোবাসার চিহ্ন। আপনি সব সময় আমার মনেই আছেন আর থাকবেন।আপনার প্রতি সম্মান আর ভালোবাসা কখনো ফুরাবেনা.।যেখানেই থাকেন যার সাথেই থাকেন ভালো থাকেন এই দোয়া করি ❤️‍🩹🫶";
 const steps = {
   welcome: ["A little surprise", 1],
   countdown: ["Get ready", 2],
@@ -420,17 +376,11 @@ const steps = {
 };
 let countdownTimer;
 let letterTimer;
-let messageTimer;
-let speechStartTimer;
-let currentUtterance = null;
-let speechMuted = false;
-let speechActive = false;
 let revealedWishes = 0;
 let candleBlown = false;
 
 function showScreen(id) {
   clearInterval(countdownTimer);
-  if (document.getElementById("letter").classList.contains("active") && id !== "letter") stopVoice();
   document.querySelectorAll(".screen").forEach(function (screen) {
     screen.classList.toggle("active", screen.id === id);
   });
@@ -440,10 +390,7 @@ function showScreen(id) {
   document.getElementById("progress-value").style.width = (step[1] / 7 * 100) + "%";
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (id === "letter") revealLetter();
-  if (id === "birthday") {
-    typeBirthdayMessage();
-    throwConfetti();
-  }
+  if (id === "birthday") throwConfetti();
 }
 
 function beginSurprise() {
@@ -471,19 +418,6 @@ function revealWish(button) {
   if (revealedWishes === 4) document.getElementById("to-media").disabled = false;
 }
 
-function typeBirthdayMessage() {
-  clearInterval(messageTimer);
-  const target = document.getElementById("birthday-message");
-  target.textContent = "";
-  const characters = Array.from(birthdayMessage);
-  let index = 0;
-  messageTimer = setInterval(function () {
-    target.textContent += characters.slice(index, index + 3).join("");
-    index += 3;
-    if (index >= characters.length) clearInterval(messageTimer);
-  }, 24);
-}
-
 function revealLetter() {
   clearInterval(letterTimer);
   const target = document.getElementById("letterText");
@@ -492,8 +426,6 @@ function revealLetter() {
   target.textContent = "";
   skip.hidden = false;
   status.textContent = "Unfolding your letter…";
-  document.getElementById("voice-prompt").textContent = "Trying Bengali voice automatically. If it doesn't start, tap “Play voice”.";
-  startVoice();
   const characters = Array.from(letter);
   let index = 0;
   letterTimer = setInterval(function () {
@@ -511,110 +443,6 @@ function finishLetter() {
   document.getElementById("skip-letter").hidden = true;
 }
 
-function updateVoiceButtons() {
-  const play = document.getElementById("voice-play");
-  const mute = document.getElementById("voice-mute");
-  play.textContent = window.speechSynthesis && speechSynthesis.paused ? "▶ Resume voice" : speechActive ? "⏸ Pause voice" : "▶ Play voice";
-  mute.textContent = speechMuted ? "🔇 Unmute voice" : "🔊 Mute voice";
-}
-
-function chooseBengaliVoice(utterance) {
-  if (!("speechSynthesis" in window)) return;
-  const voices = speechSynthesis.getVoices();
-  const voice = voices.find(function (item) { return item.lang.toLowerCase() === "bn-bd"; }) ||
-    voices.find(function (item) { return item.lang.toLowerCase().startsWith("bn"); });
-  if (voice) utterance.voice = voice;
-}
-
-function startVoice() {
-  if (speechMuted) {
-    document.getElementById("voice-prompt").textContent = "Voice is muted. Tap “Unmute voice”, then “Play voice” to listen.";
-    updateVoiceButtons();
-    return;
-  }
-  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-    document.getElementById("voice-prompt").textContent = "Voice reading isn't available in this browser. You can still read the full letter below.";
-    updateVoiceButtons();
-    return;
-  }
-  clearTimeout(speechStartTimer);
-  speechSynthesis.cancel();
-  speechActive = false;
-  const utterance = new SpeechSynthesisUtterance(letter);
-  utterance.lang = "bn-BD";
-  utterance.rate = 0.88;
-  utterance.pitch = 1;
-  chooseBengaliVoice(utterance);
-  currentUtterance = utterance;
-  utterance.onstart = function () {
-    speechActive = true;
-    document.getElementById("voice-prompt").textContent = "Reading your Bengali letter aloud…";
-    updateVoiceButtons();
-  };
-  utterance.onend = function () {
-    if (currentUtterance !== utterance) return;
-    speechActive = false;
-    document.getElementById("voice-prompt").textContent = "Voice finished. Tap “Play voice” to hear it again.";
-    updateVoiceButtons();
-  };
-  utterance.onerror = function (event) {
-    if (currentUtterance !== utterance) return;
-    speechActive = false;
-    document.getElementById("voice-prompt").textContent = event.error === "canceled" || event.error === "interrupted"
-      ? "If voice didn't start, tap “Play voice”."
-      : "Voice couldn't start here. Tap “Play voice” to try again, or read the letter below.";
-    updateVoiceButtons();
-  };
-  document.getElementById("voice-prompt").textContent = "Trying Bengali voice automatically. If your browser blocked it, tap “Play voice”.";
-  updateVoiceButtons();
-  speechSynthesis.speak(utterance);
-  speechStartTimer = setTimeout(function () {
-    if (currentUtterance === utterance && !speechActive) {
-      document.getElementById("voice-prompt").textContent = "If voice hasn't started, tap “Play voice” to begin listening.";
-    }
-  }, 1800);
-}
-
-function toggleVoice() {
-  if (!("speechSynthesis" in window)) {
-    startVoice();
-    return;
-  }
-  if (speechMuted) speechMuted = false;
-  if (speechSynthesis.speaking && !speechSynthesis.paused) {
-    speechSynthesis.pause();
-    document.getElementById("voice-prompt").textContent = "Voice paused. Tap “Resume voice” to continue.";
-    updateVoiceButtons();
-    return;
-  }
-  if (speechSynthesis.paused && currentUtterance) {
-    speechSynthesis.resume();
-    document.getElementById("voice-prompt").textContent = "Resuming your Bengali letter…";
-    updateVoiceButtons();
-    return;
-  }
-  startVoice();
-}
-
-function toggleMute() {
-  speechMuted = !speechMuted;
-  if (speechMuted) {
-    stopVoice();
-    document.getElementById("voice-prompt").textContent = "Voice muted. Tap “Unmute voice”, then “Play voice” to listen.";
-  } else {
-    document.getElementById("voice-prompt").textContent = "Voice unmuted. Tap “Play voice” if you'd like to listen.";
-  }
-  updateVoiceButtons();
-}
-
-function stopVoice() {
-  clearTimeout(speechStartTimer);
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  currentUtterance = null;
-  speechActive = false;
-  updateVoiceButtons();
-}
-
 function blowCandles() {
   if (candleBlown) return;
   candleBlown = true;
@@ -628,8 +456,6 @@ function blowCandles() {
 function replay() {
   clearInterval(countdownTimer);
   clearInterval(letterTimer);
-  clearInterval(messageTimer);
-  stopVoice();
   revealedWishes = 0;
   candleBlown = false;
   document.querySelectorAll(".wish-card").forEach(function (button) {
@@ -639,9 +465,6 @@ function replay() {
   document.getElementById("wish-progress").textContent = "Revealed 0 of 4 wishes";
   document.getElementById("to-media").disabled = true;
   document.getElementById("letterText").textContent = "";
-  document.getElementById("birthday-message").textContent = "";
-  speechMuted = false;
-  updateVoiceButtons();
   document.getElementById("cake-scene").classList.remove("blown");
   document.getElementById("cake-note").textContent = "Your wish is just for you 💫";
   document.getElementById("blow-button").hidden = false;
